@@ -1,0 +1,12 @@
+﻿pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+geopandas
+rasterio
+shapely
+pyarrow
+fastparquet
+jupyter
+notebook
