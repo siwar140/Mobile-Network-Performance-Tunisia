@@ -1,10 +1,8 @@
-﻿# Results and Model Evaluation
+﻿# Mobile Network Performance Prediction in Tunisia
 
-This directory contains the outputs generated during the machine learning experiments.
+This directory contains the outputs of the geospatial machine learning experiments conducted to predict mobile network download performance across Tunisia.
 
 ## 1. Evaluation Metrics
-
-The regression models are evaluated using three metrics:
 
 | Metric | Description | Objective |
 |---|---|---|
@@ -12,85 +10,97 @@ The regression models are evaluated using three metrics:
 | RMSE | Root Mean Squared Error | Lower is better |
 | R² | Coefficient of Determination | Higher is better |
 
-All reported prediction errors are expressed in Mbps.
+All prediction errors are expressed in Mbps.
 
-## 2. Initial Modeling Experiments
+## 2. Modeling Approach
 
-The initial experiments use the following features:
+Three feature groups are investigated:
 
-- Geographic coordinates (coord_x, coord_y)
-- Log-transformed population estimates (population_log)
-- Governorate information
+- **A:** Geographic coordinates and population information.
+- **B:** Additional geographical context, including distances to cities and local population and tile-density indicators.
+- **C:** Spatial neighborhood information derived from nearby Ookla measurement tiles.
 
-The following models were investigated:
+Models include Linear Regression, Ridge, Decision Trees, Random Forest, Gradient Boosting, HistGradientBoosting and Support Vector Regression.
 
-- Dummy Regressor (baseline)
-- Linear Regression
-- Ridge Regression
-- Decision Tree
-- Random Forest
-- Gradient Boosting
-- Support Vector Regression (SVR)
-
-### Initial observations
-
-The initial models achieved limited improvements over the baseline.
-
-This suggests that geographical coordinates and population indicators alone do not capture enough information to explain mobile network performance variations.
+The final model is selected using spatial cross-validation MAE.
 
 ## 3. Spatial Validation
 
-A spatial block-based train/test split was implemented using 10 km × 10 km geographic blocks.
+The evaluation uses:
 
-Group cross-validation was also used during model comparison to reduce the risk of spatial data leakage.
+- Geographic blocks of 10 km × 10 km.
+- Spatial train/test separation.
+- GroupKFold cross-validation based on spatial blocks.
+- Repeated spatial splits.
+- Buffer evaluation to assess geographical proximity effects.
 
-## 4. Regional Error Analysis
+The test set is kept separate from model selection and hyperparameter tuning.
 
-Additional evaluation focuses on two governorates:
+## 4. Final Model Performance
 
-- Mahdia
-- Tozeur
+The selected model is **B | SVR RBF**.
 
-The purpose is to examine regional prediction errors and identify geographical variations in model performance.
+| Metric | Spatial test result |
+|---|---:|
+| MAE | 46.882 Mbps |
+| RMSE | 85.462 Mbps |
+| R² | -0.042 |
 
-Regional results must be interpreted carefully when the number of test observations is limited.
+The model improves MAE by approximately 7.1% compared with the median baseline.
 
-## 5. Figures
+However, the negative test R² indicates limited ability to explain the variance in the held-out test set. Predictive performance remains modest.
 
-Store generated visualizations in:
+Spatial cross-validation MAE is approximately 44.687 Mbps.
 
-```text
-results/figures/
-```
+## 5. Regional and Robustness Analysis
 
-Suggested figures:
+Additional experiments include:
 
-- Download speed distribution
-- Mobile network performance map
-- Population distribution map
-- OpenCellID cell distribution
-- Actual versus predicted download speeds
-- Model comparison
-- Regional error analysis
+- Prediction errors by governorate.
+- Regional holdout evaluation.
+- Repeated spatial split evaluation.
+- Buffer-distance evaluation.
+- Permutation feature importance.
 
-## 6. Planned Experiments
+Regional metrics should be interpreted cautiously when the number of test observations is small.
 
-The next experiments will investigate the contribution of mobile infrastructure features derived from OpenCellID, including:
+## 6. Generated Outputs
 
-- Cellular record density
-- Distance to the nearest recorded cell
-- Number of cells by radio technology
-- LTE, UMTS and GSM distribution
+The `improved/` directory contains:
 
-The objective is to determine whether infrastructure-related information improves prediction performance.
+| File | Description |
+|---|---|
+| `spatial_cv_results.csv` | Spatial cross-validation results |
+| `spatial_test_results.csv` | Final spatial test metrics |
+| `repeated_split_summary.csv` | Repeated spatial split summary |
+| `buffer_evaluation.csv` | Buffer-distance evaluation |
+| `governorate_test_errors.csv` | Errors by governorate |
+| `regional_holdout_results.csv` | Regional holdout metrics |
+| `regional_holdout_predictions.csv` | Regional holdout predictions |
+| `permutation_importance.csv` | Permutation feature importance |
+| `test_predictions.csv` | Test-set predictions |
+| `run_config.json` | Final model configuration |
+| `final_pipeline.joblib` | Serialized final pipeline |
 
-## 7. Interpretation
+The serialized pipeline uses the custom transformer `SpatialNeighborTarget`. This class must be defined before loading the artifact with joblib.
 
-Results should be interpreted with consideration of:
+## 7. Limitations and Future Work
 
-- Crowdsourced data coverage and quality
-- Spatial generalization limitations
-- Historical consistency between datasets
-- The difference between recorded cells and actual physical tower sites
+The current features do not directly describe radio infrastructure, operator coverage, network congestion or deployed technologies.
 
-No model performance improvement should be claimed until it is confirmed through comparable validation experiments.
+The model also depends on the availability of nearby Ookla measurement tiles for spatial neighborhood features.
+
+Future work may investigate:
+
+- OpenCellID infrastructure indicators.
+- LTE and 5G infrastructure density.
+- Temporally consistent network information.
+- Additional spatial modeling approaches.
+
+New feature groups should be evaluated using the same spatial validation protocol.
+
+## 8. Data Interpretation
+
+Results are based on aggregated Ookla measurements. They should not be interpreted as individual user experience or direct measurements of physical mobile tower performance.
+
+Crowdsourced coverage, measurement density, temporal consistency and geographical sampling influence prediction reliability.

@@ -1,0 +1,25 @@
+﻿{
+    "final_label":  "B | SVR RBF",
+    "best_params":  null,
+    "use_weights":  true,
+    "block_size_m":  10000,
+    "random_state":  42,
+    "min_tests":  3,
+    "features_input":  [
+                           "coord_x",
+                           "coord_y",
+                           "population_log",
+                           "log_dist_tunis_km",
+                           "log_dist_city_km",
+                           "log_pop_2km",
+                           "log_pop_5km",
+                           "log_pop_15km",
+                           "log_ntiles_2km",
+                           "log_ntiles_5km",
+                           "log_ntiles_15km",
+                           "governorate",
+                           "block_id"
+                       ],
+    "quick_run":  false,
+    "model_family":  "SVR RBF"
+}
