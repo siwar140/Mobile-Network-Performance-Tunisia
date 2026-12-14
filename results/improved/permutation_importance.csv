@@ -1,36 +1,43 @@
 feature,gain_MAE_si_conservee_Mbps,ecart_type,famille
-num__coord_x,0.17589832237669753,0.19849287148491665,Coordonnées
-num__coord_y,0.507336704681434,0.16568125992118518,Coordonnées
-num__population_log,1.168529642233412,0.3072391057731768,Population et densité
-num__log_dist_tunis_km,0.529502612778279,0.07674689746927517,Distance aux villes
-num__log_dist_city_km,0.18226594242459626,0.1598387991098637,Distance aux villes
-num__log_pop_2km,0.7776969142386783,0.1479808239010174,Population et densité
-num__log_pop_5km,0.4227295369449422,0.14198712884437828,Population et densité
-num__log_pop_15km,0.3372315959697175,0.13243099942653785,Population et densité
-num__log_ntiles_2km,5.78622296264377,0.5734180409072865,Population et densité
-num__log_ntiles_5km,0.9047176768577103,0.22799243460263602,Population et densité
-num__log_ntiles_15km,0.4069028607508244,0.2617338170793477,Population et densité
-cat__governorate_Ariana,0.04270916704242964,0.02174698094289534,Gouvernorat
-cat__governorate_Ben Arous,0.051196825252254996,0.02565938934218643,Gouvernorat
-cat__governorate_Bizerte,-0.04238096719786881,0.03424039935158749,Gouvernorat
-cat__governorate_Béja,0.014131541827599393,0.013496204883604507,Gouvernorat
-cat__governorate_El Kef,-0.007272600247394933,0.003229595923945985,Gouvernorat
-cat__governorate_Gabès,0.006122411740137323,0.006622240881439476,Gouvernorat
-cat__governorate_Gafsa,0.022465666064613997,0.031508998325540105,Gouvernorat
-cat__governorate_Jendouba,0.05220974146501831,0.015518793414292652,Gouvernorat
-cat__governorate_Kairouan,0.005991130691423052,0.004456471696623094,Gouvernorat
-cat__governorate_Kasserine,0.026116413388574955,0.006926040297777649,Gouvernorat
-cat__governorate_Kébili,-0.00884837084925394,0.00770336220042719,Gouvernorat
-cat__governorate_Mahdia,-0.03378708723554595,0.020604708251850613,Gouvernorat
-cat__governorate_Manouba,-0.01440843499299973,0.006649832696519036,Gouvernorat
+num__coord_x,0.019989829700770657,0.06177203480969869,Coordonnées
+num__coord_y,0.3267313577784726,0.05099406576487576,Coordonnées
+num__population_log,0.19792248039352883,0.1140126755410827,Population et densité
+num__log_dist_tunis_km,0.058925113946502704,0.03294694238516544,Distance aux villes
+num__log_dist_city_km,0.021939688165137028,0.014394777893562659,Distance aux villes
+num__log_pop_2km,0.12365762219141416,0.1149562621586396,Population et densité
+num__log_pop_5km,0.24811454858236032,0.08480955796437405,Population et densité
+num__log_pop_15km,0.0356303124547054,0.01956404386578215,Population et densité
+num__log_ntiles_2km,3.8618963637743127,0.49125636716270854,Population et densité
+num__log_ntiles_5km,0.006855560951547801,0.10151961183469133,Population et densité
+num__log_ntiles_15km,0.1873875663805471,0.0586804766180429,Population et densité
+cat__governorate_Ariana,0.0,0.0,Gouvernorat
+cat__governorate_Ben Arous,0.015180454836975343,0.012099315149541387,Gouvernorat
+cat__governorate_Bizerte,0.0,0.0,Gouvernorat
+cat__governorate_Béja,0.0,0.0,Gouvernorat
+cat__governorate_El Kef,0.0,0.0,Gouvernorat
+cat__governorate_Gabès,0.0,0.0,Gouvernorat
+cat__governorate_Gafsa,0.012820377503287971,0.04172880104923275,Gouvernorat
+cat__governorate_Jendouba,0.0,0.0,Gouvernorat
+cat__governorate_Kairouan,0.0,0.0,Gouvernorat
+cat__governorate_Kasserine,0.0,0.0,Gouvernorat
+cat__governorate_Kébili,0.0,0.0,Gouvernorat
+cat__governorate_Mahdia,0.0,0.0,Gouvernorat
+cat__governorate_Manouba,0.0038439269768559825,0.0013558177945504298,Gouvernorat
 cat__governorate_Monastir,0.0,0.0,Gouvernorat
-cat__governorate_Médenine,0.01992228989585243,0.010798512364555986,Gouvernorat
-cat__governorate_Nabeul,0.0268803125511603,0.033614899526888085,Gouvernorat
-cat__governorate_Sfax,0.11442917927987821,0.07793165458401602,Gouvernorat
-cat__governorate_Sidi Bouzid,-0.018638316232766527,0.0075551099423544444,Gouvernorat
-cat__governorate_Siliana,0.00045541086175404644,0.0015155961737568025,Gouvernorat
-cat__governorate_Sousse,-0.03426165903930212,0.005962493015922517,Gouvernorat
-cat__governorate_Tataouine,0.00023945288451656665,0.00253471509877742,Gouvernorat
-cat__governorate_Tozeur,0.0020499537560532133,0.002797461864889169,Gouvernorat
-cat__governorate_Tunis,-0.07955066115875056,0.03320930285821961,Gouvernorat
-cat__governorate_Zaghouan,0.003956629240196463,0.00783180668100743,Gouvernorat
+cat__governorate_Médenine,0.0,0.0,Gouvernorat
+cat__governorate_Nabeul,0.0,0.0,Gouvernorat
+cat__governorate_Sfax,0.0,0.0,Gouvernorat
+cat__governorate_Sidi Bouzid,0.0,0.0,Gouvernorat
+cat__governorate_Siliana,0.0,0.0,Gouvernorat
+cat__governorate_Sousse,-0.008618151543856811,0.00492028193843993,Gouvernorat
+cat__governorate_Tataouine,0.0,0.0,Gouvernorat
+cat__governorate_Tozeur,0.0,0.0,Gouvernorat
+cat__governorate_Tunis,0.0,0.0,Gouvernorat
+cat__governorate_Zaghouan,0.0,0.0,Gouvernorat
+nn__nn_median_k5,0.10939126311200127,0.05116817643859365,Débit des voisins
+nn__nn_median_k15,-0.25211865371860964,0.05447312281719363,Débit des voisins
+nn__nn_median_k40,-0.0771020052332247,0.056733213173348965,Débit des voisins
+nn__nn_idw_mean,0.1363545624964722,0.04210093041877137,Débit des voisins
+nn__nn_std,0.1567328375243818,0.05753927272819353,Débit des voisins
+nn__nn_log_dist_1,0.032117060767583895,0.027908395917975202,Débit des voisins
+nn__nn_log_dist_mean,-0.027987949823966574,0.01917869461643107,Débit des voisins
